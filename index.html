@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gonzo Lab · Fincas</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Gonzo Lab · Fincas">
+<meta property="og:description" content="Un club de vidas prestadas. Buscamos la primera finca.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--char:#232120;--bone:#EDE9E1;--mut:#A6A099;
+  --gold:#C89B45;--gold-d:#8C6B2B;--red:#A81D22;
+  --gap:clamp(26px,4.5vw,80px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{background:var(--char)}
+body{background:var(--char);overscroll-behavior:contain;color:var(--bone);font-family:'Inter',sans-serif;font-weight:300;
+  overflow:hidden;-webkit-font-smoothing:antialiased}
+.osw{font-family:'Oswald',sans-serif;text-transform:uppercase}
+img{display:block}
+#deck{height:100%;overflow-y:scroll;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+#deck::-webkit-scrollbar{display:none}
+.s{height:100svh;min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;
+  position:relative;display:flex;overflow:hidden}
+.eyeb{position:absolute;top:24px;left:var(--gap);z-index:8;font-size:11px;font-weight:400;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+  padding-left:14px}
+.eyeb:before{content:'';position:absolute;left:0;top:5px;width:6px;height:6px;background:var(--red)}
+.folio{position:absolute;top:24px;right:var(--gap);z-index:8;font-size:11px;
+  letter-spacing:.24em;color:var(--mut)}
+.brand{position:fixed;top:22px;left:50%;transform:translateX(-50%);z-index:40;
+  font-family:'Oswald',sans-serif;font-weight:500;font-size:14px;letter-spacing:.34em;
+  text-transform:uppercase;color:var(--gold);
+  text-shadow:0 1px 12px rgba(20,18,17,.85)}
+.h-big{font-size:clamp(36px,5.6vw,84px);font-weight:500;line-height:1.03;letter-spacing:.015em}
+.h-mid{font-size:clamp(28px,4.2vw,60px);font-weight:500;line-height:1.05;letter-spacing:.015em}
+.lines p{font-size:clamp(13.5px,1.25vw,17.5px);font-weight:300;color:var(--mut);line-height:1.8;max-width:56ch}
+.lines b{color:var(--gold);font-weight:500}
+.rule{width:52px;height:3px;background:var(--red);margin:0 0 22px}
+.full .txt .rule{box-shadow:0 1px 10px rgba(20,18,17,.6)}
+.lines p+p{margin-top:16px}
+
+.full .ph{position:absolute;inset:0}
+.full .ph img{width:100%;height:100%;object-fit:cover}
+.full .ph:after{content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(20,18,17,.82) 0%,rgba(20,18,17,.5) 55%,rgba(20,18,17,.25) 100%)}
+.full .txt{position:absolute;left:var(--gap);z-index:3;max-width:660px;padding-right:var(--gap)}
+.full .txt.mid{top:50%;transform:translateY(-50%)}
+.full .txt.hi{top:20vh}
+.full .meta{position:absolute;left:var(--gap);bottom:30px;z-index:3;font-size:11px;
+  font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.full .sub b{color:var(--gold);font-weight:500}
+.full .sub{margin-top:22px;font-size:clamp(14px,1.4vw,19px);color:var(--bone);line-height:1.7}
+
+.split{flex-direction:row}
+.split .im{flex:1;min-width:0;position:relative}
+.split .im img{width:100%;height:100%;object-fit:cover}
+.split .tx{flex:1;display:flex;flex-direction:column;justify-content:center;
+  padding:90px var(--gap) 70px;min-width:0}
+.split .tx .lines{margin-top:clamp(18px,3vh,32px)}
+.split.rev{flex-direction:row-reverse}
+
+.stripS{flex-direction:column;padding:84px 0 26px}
+.stmt{display:grid;grid-template-columns:minmax(260px,1fr) 1.35fr;gap:var(--gap);
+  align-items:start;padding:0 var(--gap);margin-bottom:clamp(18px,3vh,34px)}
+.figs{flex:1;min-height:0;padding:0 var(--gap);display:flex;flex-direction:column;justify-content:center}
+.figrow{display:flex;align-items:baseline;gap:clamp(14px,2.4vw,34px);padding:clamp(8px,1.6vh,16px) 0;
+  border-bottom:1px solid rgba(237,233,225,.14)}
+.figrow:last-of-type{border-bottom:0}
+.figrow .fn{font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(26px,3.4vw,50px);
+  letter-spacing:.02em;min-width:4.6ch;color:var(--gold)}
+.figrow{border-bottom-color:rgba(200,155,69,.28)}
+.figrow .fl b{color:var(--bone);font-weight:500}
+.figrow .fl{font-size:clamp(12px,1.05vw,15px);color:var(--mut);font-weight:300;line-height:1.6}
+.closeR{padding:clamp(14px,2.4vh,26px) var(--gap) 0;text-align:right}
+.closeR p{font-family:'Oswald',sans-serif;font-weight:500;font-size:clamp(15px,1.9vw,27px);
+  letter-spacing:.04em;text-transform:uppercase;color:var(--gold)}
+
+.tilesS{flex-direction:column;padding:76px 0 26px}
+.tiles{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(2,1fr);gap:6px;padding:0 var(--gap)}
+.tile{position:relative;overflow:hidden;display:flex;align-items:flex-end}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.tile:hover img{transform:scale(1.05)}
+.tile .tsc{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,18,17,.15) 30%,rgba(20,18,17,.88) 100%)}
+.tile .tc{position:relative;z-index:2;padding:16px 18px;border-left:2px solid var(--gold);margin-left:16px}
+.tile h4{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;
+  font-size:clamp(15px,1.6vw,23px);letter-spacing:.05em}
+.tile p{font-size:clamp(11px,.95vw,13.5px);color:var(--bone);margin-top:5px;font-weight:300;line-height:1.5;opacity:.88}
+
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);align-items:start;margin-top:clamp(16px,3vh,30px)}
+.cols2 h5{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;
+  font-size:clamp(13px,1.3vw,17px);letter-spacing:.1em;margin-bottom:12px}
+.cols2 ul{list-style:none}
+.cols2 li{font-size:clamp(12.5px,1.05vw,15px);color:var(--bone);line-height:1.6;
+  padding:9px 0 9px 16px;border-top:1px solid rgba(237,233,225,.13);position:relative}
+.cols2 li:first-child{border-top:0}
+.cols2 li:before{content:'';position:absolute;left:0;top:17px;width:8px;height:1px;background:var(--gold)}
+.cols2 .yes h5{color:var(--gold)}
+.cols2 .off h5{color:var(--red)}
+.cols2 .off li{color:var(--mut)}
+.cols2 .off li:before{background:var(--red)}
+
+.stack{flex-direction:column;padding:70px 0 0}
+.bandrow{flex:1;min-height:0;position:relative;display:flex;align-items:center}
+.bandrow+.bandrow{margin-top:6px}
+.bandrow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bandrow .sc{position:absolute;inset:0;background:rgba(20,18,17,.62)}
+.bandrow .bt{position:relative;z-index:2;display:grid;
+  grid-template-columns:minmax(150px,260px) 1fr auto;gap:clamp(14px,2.5vw,44px);
+  align-items:center;width:100%;padding:0 var(--gap)}
+.bandrow h3{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;
+  font-size:clamp(20px,2.6vw,40px);letter-spacing:.03em;color:var(--gold);
+  padding-left:16px;border-left:3px solid var(--red)}
+.bandrow p{font-size:clamp(12px,1.1vw,15.5px);color:var(--bone);line-height:1.6;max-width:58ch;font-weight:300}
+.bandrow .bm{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);
+  text-align:right;white-space:nowrap;font-weight:400}
+
+.credits{position:absolute;left:var(--gap);bottom:16px;z-index:5;font-size:9.5px;
+  letter-spacing:.12em;color:var(--mut);opacity:.6;max-width:70ch;line-height:1.6}
+.arrows{position:fixed;right:16px;bottom:14px;z-index:50;display:flex;gap:2px}
+.arrows button{width:42px;height:42px;border:0;background:none;color:var(--mut);cursor:pointer;font-size:18px}
+.arrows button:hover{color:var(--bone)}
+.arrows button:disabled{opacity:.25;cursor:default}
+
+@media(max-width:920px){
+  .split,.split.rev{flex-direction:column}
+  .split .im{min-height:34vh;flex:none}
+  .split .tx{padding:34px var(--gap) 46px}
+  .tiles{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
+  .stmt{grid-template-columns:1fr;gap:14px}
+  .cols2{grid-template-columns:1fr;gap:22px}
+  .bandrow .bt{grid-template-columns:1fr;gap:8px}
+  .bandrow .bm{text-align:left}
+  .full .ph:after{background:linear-gradient(180deg,rgba(20,18,17,.55) 0%,rgba(20,18,17,.8) 100%)}
+  .s{overflow-y:auto}
+}
+@media(max-width:920px){
+}
+
+.figrow a{color:var(--mut);text-decoration:none;border-bottom:1px solid rgba(200,155,69,.4);
+  font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
+.figrow a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+.figs.tight .figrow{padding:clamp(6px,1.2vh,12px) 0}
+.figs.tight .fn{font-size:clamp(22px,2.8vw,40px)}
+.srcnote{padding:10px var(--gap) 0;font-size:10px;color:var(--mut);opacity:.75;letter-spacing:.04em}
+.tile.lg h4{font-size:clamp(16px,1.9vw,26px)}
+
+/* --- oscurecido general para legibilidad --- */
+.tile .tsc{background:linear-gradient(180deg,rgba(16,15,14,.34) 0%,rgba(16,15,14,.72) 46%,rgba(16,15,14,.95) 100%)}
+.bandrow .sc{background:rgba(16,15,14,.74)}
+.full .ph:after{background:linear-gradient(90deg,rgba(16,15,14,.92) 0%,rgba(16,15,14,.66) 52%,rgba(16,15,14,.34) 100%)}
+.full .ph.deep:after{background:linear-gradient(90deg,rgba(16,15,14,.94) 0%,rgba(16,15,14,.82) 60%,rgba(16,15,14,.6) 100%)}
+.split .im:after{content:'';position:absolute;inset:0;background:rgba(16,15,14,.24)}
+
+/* --- textos mas grandes --- */
+.lines.big-l p{font-size:clamp(14.5px,1.45vw,19px);line-height:1.72}
+.bandrow p{font-size:clamp(13px,1.28vw,18px);line-height:1.62;max-width:62ch}
+.bandrow .bm{font-size:11.5px}
+.tile p{font-size:clamp(11.5px,1.08vw,15px);line-height:1.55;opacity:.95}
+.tile h4{font-size:clamp(16px,1.85vw,26px)}
+.figrow .fn{font-size:clamp(34px,5vw,74px);min-width:3.4ch}
+.figrow .fl{font-size:clamp(13px,1.22vw,17px);line-height:1.55}
+.figs .figrow{padding:clamp(8px,1.5vh,16px) 0}
+.closeR p{font-size:clamp(16px,2.1vw,30px)}
+
+/* --- encabezado de slide con titular --- */
+.phead{padding:0 var(--gap);margin-bottom:clamp(14px,2.4vh,26px)}
+.tilesS .phead,.prismS .phead{padding-top:4px}
+
+/* --- slide 09: lista grande, subtitulo chico --- */
+.secthead{font-family:'Oswald',sans-serif;font-weight:500;text-transform:uppercase;
+  font-size:clamp(11px,1.1vw,14px);letter-spacing:.24em;color:var(--gold);margin-bottom:18px}
+.txt.wide{max-width:1000px}
+.cols2.xl li{font-size:clamp(14px,1.5vw,20px);line-height:1.5;padding:11px 0 11px 18px}
+.cols2.xl li:before{top:22px;width:10px}
+.cols2.xl h5{font-size:clamp(15px,1.6vw,21px);letter-spacing:.14em}
+
+/* --- 4 celdas --- */
+.tiles.c4{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+
+/* --- modo fotos: huecos reemplazables --- */
+
+/* --- controles abajo a la derecha (notas v1_3) --- */
+
+.arrows{right:16px;bottom:14px}
+
+.credits{max-width:52ch}
+
+/* --- S13: numeros y textos mas chicos y mas juntos --- */
+.stripS.qs .figrow{padding:clamp(5px,.9vh,10px) 0;gap:clamp(10px,1.5vw,20px)}
+.stripS.qs .fn{font-size:clamp(20px,2.3vw,34px);min-width:2.2ch}
+.stripS.qs .fl{font-size:clamp(12.5px,1.08vw,15px);line-height:1.5}
+
+/* --- etiqueta permanente del hueco de foto (brief) --- */
+
+/* --- slide 02: el elenco (recorte con transparencia) --- */
+
+@media(max-width:920px){
+  
+  
+}
+
+/* --- slide 02 a todo el ancho --- */
+
+.castS 
+
+/* --- slide 06 mercado: estructura sin superposicion --- */
+.stripS.mkt{padding:80px 0 22px;overflow:hidden}
+.stripS.mkt .stmt{grid-template-columns:minmax(240px,.85fr) 1.15fr;
+  gap:clamp(18px,3vw,52px);align-items:end;margin-bottom:clamp(12px,2vh,22px)}
+.stripS.mkt .stmt h2{font-size:clamp(21px,2.85vw,42px);line-height:1.02}
+.stripS.mkt .lines p{font-size:clamp(13px,1.22vw,17px);line-height:1.6;
+  padding-bottom:12px;border-bottom:1px solid rgba(200,155,69,.3)}
+.stripS.mkt .figs{gap:0;justify-content:flex-start}
+.stripS.mkt .figrow{display:grid;grid-template-columns:minmax(88px,7.5vw) 1fr;
+  gap:clamp(12px,2vw,30px);align-items:center;padding:clamp(6px,1.15vh,13px) 0}
+.stripS.mkt .fn{font-size:clamp(26px,3.5vw,52px);min-width:0;text-align:right;line-height:1}
+.stripS.mkt .fl{font-size:clamp(12.5px,1.12vw,16px);line-height:1.45}
+.stripS.mkt .srcnote{padding-top:12px;border-top:1px solid rgba(237,233,225,.14);margin-top:8px}
+@media(max-width:920px){
+  .stripS.mkt .figrow{grid-template-columns:64px 1fr;gap:14px}
+  .castS 
+}
+
+/* --- slide 02: imagen siempre a todo el ancho --- */
+
+/* --- slides con foto ancha (07 y 10): mas oscuro para legibilidad --- */
+.full.wideimg .ph:after{background:linear-gradient(90deg,rgba(14,13,12,.95) 0%,rgba(14,13,12,.86) 46%,rgba(14,13,12,.66) 100%)}
+.full.wideimg .txt{max-width:min(720px,58vw)}
+.full.wideimg .lines p{font-size:clamp(14px,1.4vw,19px);line-height:1.7}
+@media(max-width:920px){
+  .full.wideimg .txt{max-width:none}
+  .full.wideimg .ph:after{background:linear-gradient(180deg,rgba(14,13,12,.8) 0%,rgba(14,13,12,.93) 100%)}
+  
+}
+
+.castS{position:relative;display:flex;flex-direction:column;padding:74px var(--gap) 0;overflow:hidden}
+.castS .phead{padding:0;margin-bottom:clamp(12px,2.2vh,24px);position:relative;z-index:3}
+.castS .phead h2{font-size:clamp(24px,3.4vw,50px);line-height:1.04;max-width:22ch}
+.castS .pfoot{padding:0;position:relative;z-index:3;max-width:62ch}
+.castS .pfoot .sub{font-size:clamp(14px,1.5vw,21px);line-height:1.6;color:var(--bone)}
+.castS .pfoot .sub b{color:var(--gold);font-weight:500}
+.cast{position:absolute;left:0;right:0;bottom:0;z-index:1;pointer-events:none;line-height:0}
+.cast img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 40px rgba(0,0,0,.6))}
+.cast:after{content:'';position:absolute;left:0;right:0;top:0;height:46%;
+  background:linear-gradient(180deg,var(--char) 0%,rgba(35,33,32,.55) 55%,rgba(35,33,32,0) 100%)}
+@media(max-width:920px){.castS{padding-top:62px}
+  .castS .phead h2{font-size:clamp(21px,5.4vw,32px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<div class="brand osw">Gonzo Lab</div>
+<div class="arrows"><button id="aP" aria-label="Anterior">↑</button><button id="aN" aria-label="Siguiente">↓</button></div>
+<main id="deck">
+
+<section class="s full">
+ <div class="ph"><img src="img/s01-1.webp" alt=""></div>
+ <div class="txt hi"><div class="rule"></div><h1 class="osw h-big">Gonzo Labs<br>Piloto</h1>
+  <p class="sub">Un club de vidas prestadas.<br>Buscamos la primera finca.</p></div>
+ <div class="meta">Documento reservado · 2026</div>
+</section>
+
+<section class="s castS">
+ <span class="eyeb">01 · El insight</span><span class="folio">02 / 14</span>
+ <div class="phead"><div class="rule"></div>
+  <h2 class="osw h-mid">A los 45 ya sabés cuál es tu vida.<br>Pero sabés que no era la única.</h2></div>
+ <div class="cast"><img loading="lazy" decoding="async" src="img/s02-1.webp" alt=""></div>
+ <div class="pfoot"><p class="sub">Hay un momento en que está casi todo resuelto:<br>la carrera hecha, la familia armada, los viajes hechos.<br>Y justo ahí aparece la otra pregunta —<br><b>la de las vidas que no elegiste.</b></p></div>
+</section>
+
+<section class="s tilesS">
+ <span class="eyeb">02 · La oportunidad</span><span class="folio">03 / 14</span>
+ <div class="phead"><div class="rule"></div>
+  <h2 class="osw h-mid">Hay mil cosas para hacer.<br>Pero ninguna te mete adentro de otras historias.</h2></div>
+ <div class="tiles c4">
+  <div class="tile"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1729179139145-ef411055ebe3?auto=format&fit=crop&w=1800&q=78" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Catar y aprender</h4><p>Te enseñan a apreciar algo. Ninguna te hace sentir cómo es vivir otra vida.</p></div></div>
+  <div class="tile"><img loading="lazy" decoding="async" src="img/s03-2.webp" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Resolver</h4><p>Escape rooms. Una hora de ingenio y se termina.</p></div></div>
+  <div class="tile"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1514306191717-452ec28c7814?auto=format&fit=crop&w=1800&q=78" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Teatro de cerca</h4><p>Cena con misterio. Inmersivo de forma, pero pasivo de fondo.</p></div></div>
+  <div class="tile"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1594507905944-a2c8c4050850?auto=format&fit=crop&w=1800&q=78" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Adrenalina</h4><p>Travesías, karting, motor. Sensación fuerte, historia corta.</p></div></div>
+ </div>
+ <div class="closeR"><p class="osw">Ese es el hueco. No falta oferta: falta profundidad.</p></div>
+</section>
+
+<section class="s full">
+ <span class="eyeb">03 · Nuestra respuesta</span><span class="folio">04 / 14</span>
+ <div class="ph"><img loading="lazy" decoding="async" src="img/s04-1.webp" alt=""></div>
+ <div class="txt mid"><div class="rule"></div><h2 class="osw h-big">Nosotros queremos<br>sumarle historias<br>a tu historia.</h2>
+  <p class="sub">Una membresía, <b>un club de vidas prestadas.</b><br>
+  No es una agenda de eventos: es una temporada. Cada fecha te da un rol,
+  un lugar al que normalmente no se puede acceder,<br>y una situación donde lo que hacés importa.</p></div>
+ <div class="meta">Al final no te llevás un souvenir. Te llevás algo que contar.</div>
+</section>
+
+<section class="s tilesS">
+ <span class="eyeb">04 · Las vidas disponibles</span><span class="folio">05 / 14</span>
+ <div class="tiles">
+  <div class="tile lg"><img loading="lazy" decoding="async" src="https://images.pexels.com/photos/10480823/pexels-photo-10480823.jpeg?auto=compress&cs=tinysrgb&w=1800" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Periodista</h4><p>La primicia, el rastro que seguir, el hacker amigo.</p></div></div>
+  <div class="tile lg"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1594507905944-a2c8c4050850?auto=format&fit=crop&w=1800&q=78" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Cronista deportivo</h4><p>La sala de prensa, el fichaje, la transmisión en vivo.</p></div></div>
+  <div class="tile lg"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1671759938110-786b3ff559ef?auto=format&fit=crop&w=1800&q=78" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Investigador privado</h4><p>El seguimiento, el testigo que no cierra, el caso frío.</p></div></div>
+  <div class="tile lg"><img loading="lazy" decoding="async" src="img/s05-4.webp" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Espía</h4><p>Briefing, tapadera, rutas de evasión, el peligro que no vemos.</p></div></div>
+  <div class="tile lg"><img loading="lazy" decoding="async" src="img/s05-5.webp" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Ladrón de bancos</h4><p>El plan, los tiempos, la huida. Ficción pura.</p></div></div>
+  <div class="tile lg"><img loading="lazy" decoding="async" src="img/s05-6.webp" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Cacique de campo</h4><p>Arreo, fuego, distancia, sin señal.</p></div></div>
+ </div>
+ <div class="closeR"><p class="osw">Las vidas rotan. El club queda.</p></div>
+</section>
+
+<section class="s stripS mkt">
+ <span class="eyeb">05 · El mercado</span><span class="folio">06 / 14</span>
+ <div class="stmt"><div><div class="rule"></div><h2 class="osw h-mid">Afuera ya se vende<br>por separado<br>pero nadie lo hizo un club.</h2></div>
+  <div class="lines big-l" style="padding-top:8px"><p>Lo inmersivo explotó como industria y el turismo migró del confort al acceso.
+  Todos venden <b>la función suelta</b>: la entrada, la noche, el viaje.<br>
+  Ninguno construye la tribu que vuelve.</p></div></div>
+ <div class="figs">
+  <div class="figrow"><span class="fn">147</span><span class="fl">mil millones de dólares mueve el entretenimiento inmersivo en 2026, camino a 261 mil millones en 2031.
+   <a href="https://www.mordorintelligence.com/industry-reports/immersive-entertainment-market" target="_blank" rel="noopener">Mordor Intelligence ↗</a></span></div>
+  <div class="figrow"><span class="fn">1,7</span><span class="fl">billones de dólares es el viaje de lujo global en 2026, con 8,5% de crecimiento anual proyectado.
+   <a href="https://www.grandviewresearch.com/industry-analysis/luxury-travel-market" target="_blank" rel="noopener">Grand View Research ↗</a></span></div>
+  <div class="figrow"><span class="fn">43%</span><span class="fl">de ese mercado está en la franja de 41 a 60 años. Exactamente nuestro público.
+   <a href="https://www.grandviewresearch.com/industry-analysis/luxury-travel-market" target="_blank" rel="noopener">Grand View Research ↗</a></span></div>
+  <div class="figrow"><span class="fn">1/3</span><span class="fl">del gasto premium se va a safari y aventura: naturaleza con acceso guiado, no playa ni hotel.
+   <a href="https://www.grandviewresearch.com/industry-analysis/luxury-travel-market" target="_blank" rel="noopener">Grand View Research ↗</a></span></div>
+  <div class="figrow"><span class="fn">·</span><span class="fl">Y la tendencia que se acelera: clubes privados de experiencias premium por membresía, cerrados y de grupo chico, pero hedonistas.
+   <a href="https://elitetraveler.com/travel/news/luxury-travel-trends" target="_blank" rel="noopener">World Luxury Chamber ↗</a></span></div>
+ </div>
+ <div class="srcnote">Las consultoras difieren entre sí en el tamaño absoluto de estos mercados. Los números sirven como dirección y orden de magnitud, no como proyección propia.</div>
+</section>
+
+<section class="s stack">
+ <span class="eyeb">06 · Estructura de target</span><span class="folio">07 / 14</span>
+ <div class="bandrow"><img loading="lazy" decoding="async" src="img/s07-1.webp" alt="">
+  <div class="sc"></div><div class="bt"><h3>Individuos</h3>
+  <p>Socios que entran solos y se cruzan con desconocidos. Es el corazón del club: el vínculo se arma entre gente que no se eligió.</p>
+  <span class="bm">Membresía · temporada</span></div></div>
+ <div class="bandrow"><img loading="lazy" decoding="async" src="img/s07-2.webp" alt="">
+  <div class="sc"></div><div class="bt"><h3>Grupos</h3>
+  <p>Un grupo cerrado que se reserva la finca entera: amigos, socios, una familia grande. Misma experiencia, lista propia.</p>
+  <span class="bm">Privado · fecha propia</span></div></div>
+ <div class="bandrow"><img loading="lazy" decoding="async" src="img/s07-3.webp" alt="">
+  <div class="sc"></div><div class="bt"><h3>Corporativo</h3>
+  <p>Equipos de dirección que buscan algo más que un offsite. Presupuesto distinto, calendario distinto, y no se mezcla con el club.</p>
+  <span class="bm">B2B · agenda separada</span></div></div>
+</section>
+
+<section class="s full wideimg">
+ <span class="eyeb">07 · Cómo la imaginamos</span><span class="folio">08 / 14</span>
+ <div class="ph deep"><img loading="lazy" decoding="async" src="img/s08-1.webp" alt=""></div>
+ <div class="txt mid"><div class="rule"></div><h2 class="osw h-mid">La experiencia: una narrativa<br>montada sobre el trabajo real.</h2>
+  <div class="lines big-l">
+   <p>La base es lo que ya pasa en la finca: un arreo, una esquila, una jornada de caza,
+   una cosecha. <b>Nada de eso se inventa.</b></p>
+   <p>Encima de esa tarea montamos una historia — un misterio que se resuelve,
+   una competencia entre equipos, algo que descubrir — siempre integrada en la rutina del campo
+   y acompañada por la gente que hace ese trabajo todos los días.</p>
+   <p>Estadías de dos o tres días. Se madruga, se ensucia, se termina cansado.
+   <b>El anfitrión manda y decide cómo funciona todo.</b> No es a demanda del invitado.</p>
+   <p>Y si funciona, se vuelve: varias corridas al año con distintos grupos.</p>
+  </div></div>
+</section>
+
+<section class="s full">
+ <span class="eyeb">08 · El encuadre</span><span class="folio">09 / 14</span>
+ <div class="ph deep"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Esteros_del_Iber%C3%A1%2C_Argentina.jpg/3840px-Esteros_del_Iber%C3%A1%2C_Argentina.jpg" alt=""></div>
+ <div class="txt mid wide"><div class="rule"></div><h2 class="osw h-big" style="margin-bottom:clamp(16px,2.6vh,30px)">La diferencia</h2>
+  <div class="cols2 xl">
+   <div class="yes"><h5>Es</h5><ul>
+    <li>Estadía de varios días con grupo cerrado</li>
+    <li>Trabajo real de la zona, hecho de verdad</li>
+    <li>Se madruga, se ensucia, se vuelve cansado</li>
+    <li>El anfitrión manda y decide qué se hace</li>
+    <li>Si funciona, vuelve varias veces al año</li>
+   </ul></div>
+   <div class="off"><h5>No es</h5><ul>
+    <li>No es turismo rural ni fin de semana de descanso</li>
+    <li>No es alquilar el casco para un evento</li>
+    <li>No es cena de campo con show</li>
+    <li>No es un rodaje ni una filmación</li>
+    <li>No buscamos un lugar lindo: uno que sea real</li>
+   </ul></div>
+  </div></div>
+</section>
+
+<section class="s tilesS">
+ <span class="eyeb">09 · Qué necesitamos del lugar</span><span class="folio">10 / 14</span>
+ <div class="tiles">
+  <div class="tile"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Patio_interno_estancia_Jesu%C3%ADta_Caroya.jpg/3840px-Patio_interno_estancia_Jesu%C3%ADta_Caroya.jpg" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Cama y mesa</h4><p>Alojamiento para el grupo y el equipo, y comida de nivel. La incomodidad viene del trabajo, nunca del plato ni de la cama.</p></div></div>
+  <div class="tile"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Gaucho_Moderno.JPG/3840px-Gaucho_Moderno.JPG" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Actividad real</h4><p>Monta, arreo, esquila, caza, cosecha. Idealmente tareas que pidan muchas manos y coordinación entre varios.</p></div></div>
+  <div class="tile"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Estancia_Caroya%2C_C%C3%B3rdoba_02.jpg/3840px-Estancia_Caroya%2C_C%C3%B3rdoba_02.jpg" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Varios escenarios</h4><p>Casco, galpón, corral, puesto, monte, un cuerpo de agua. Cada zona es una escena distinta.</p></div></div>
+  <div class="tile"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Caballos_y_sortija.jpg/3840px-Caballos_y_sortija.jpg" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>El equipo de la casa</h4><p>Cada uno en lo suyo y en su especialidad. No tienen que actuar: alcanza con que cuenten lo que hacen y cómo lo hacen.</p></div></div>
+  <div class="tile"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Talampaya_National_Park_-_54491616809.jpg/3840px-Talampaya_National_Park_-_54491616809.jpg" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Margen para improvisar</h4><p>Zonas claras donde se puede operar, y la flexibilidad de cambiar de plan sobre la marcha si hace falta.</p></div></div>
+  <div class="tile"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Esteros_del_Iber%C3%A1%2C_Argentina.jpg/3840px-Esteros_del_Iber%C3%A1%2C_Argentina.jpg" alt=""><div class="tsc"></div>
+   <div class="tc"><h4>Una base</h4><p>Un cuarto o galpón donde el equipo de producción se organiza y guarda lo suyo, fuera de la vista de los participantes.</p></div></div>
+ </div>
+ <div class="closeR"><p class="osw">No buscamos un escenario. Buscamos un lugar que nos permita esto.</p></div>
+</section>
+
+<section class="s full wideimg">
+ <span class="eyeb">10 · Qué ponemos nosotros</span><span class="folio">11 / 14</span>
+ <div class="ph deep"><img loading="lazy" decoding="async" src="img/s11-1.webp" alt=""></div>
+ <div class="txt mid"><div class="rule"></div><h2 class="osw h-mid">Nosotros nos encargamos<br>de todo lo que no es el campo.</h2>
+  <div class="lines big-l">
+   <p><b>El diseño.</b> Las actividades, los roles, los tiempos, la narrativa. Y un equipo propio conduciendo durante toda la estadía.</p>
+   <p><b>El grupo.</b> Convocatoria, selección y cobro. La finca no vende nada ni consigue gente.</p>
+   <p><b>La logística.</b> Transporte desde Buenos Aires, seguros, coordinación. Todo lo que no dependa del campo.</p>
+   <p><b>El acuerdo.</b> Cerrado por adelantado y por escrito.</p>
+  </div></div>
+</section>
+
+<section class="s stack">
+ <span class="eyeb">11 · El piloto</span><span class="folio">12 / 14</span>
+ <div class="bandrow"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Quebrada_de_Humahuaca_03.jpg/3840px-Quebrada_de_Humahuaca_03.jpg" alt="">
+  <div class="sc"></div><div class="bt"><h3>Dónde estamos</h3>
+  <p>Estamos definiendo un programa piloto para entender la oportunidad y aprender a hacerlo bien. Primera corrida a puertas cerradas, sin venta abierta y sin nombre público en juego.</p>
+  <span class="bm">Primera corrida</span></div></div>
+ <div class="bandrow"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Gaucho_Moderno.JPG/3840px-Gaucho_Moderno.JPG" alt="">
+  <div class="sc"></div><div class="bt"><h3>Qué queremos aprender</h3>
+  <p>Si el trabajo real sostiene el día solo. Si la narrativa se integra sin que se sienta armado. Si un grupo mezclado termina más unido de lo que llegó. Y qué exige la operación de verdad: cuánta gente, qué es difícil, qué consume recursos.</p>
+  <span class="bm">Cuatro preguntas</span></div></div>
+ <div class="bandrow"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Talampaya_National_Park_-_54491616809.jpg/3840px-Talampaya_National_Park_-_54491616809.jpg" alt="">
+  <div class="sc"></div><div class="bt"><h3>Si funciona</h3>
+  <p>Un calendario con varias corridas al año en la misma finca. Volumen previsible, posible fuera de temporada alta, y disponibilidad para cuando aparezca demanda. Si no funciona, se corta ahí y no le costó nada a nadie.</p>
+  <span class="bm">Sin riesgo para el campo</span></div></div>
+</section>
+
+<section class="s stripS qs">
+ <span class="eyeb">12 · Qué necesitamos saber</span><span class="folio">13 / 14</span>
+ <div class="stmt"><div><div class="rule"></div><h2 class="osw h-mid">Contanos<br>cómo funciona<br>tu campo.</h2></div>
+  <div class="lines big-l" style="padding-top:8px"><p>Nada de esto se diseña en abstracto.
+  <b>La historia se escribe sobre lo que ese campo ya hace.</b>
+  Con estas respuestas sabemos si podemos construir algo y qué.</p></div></div>
+ <div class="figs">
+  <div class="figrow"><span class="fn">1</span><span class="fl">¿Qué trabajo se hace ahí que no se pueda hacer con dos personas? ¿En qué momento del año?</span></div>
+  <div class="figrow"><span class="fn">2</span><span class="fl">¿Cuánta gente pueden alojar y dar de comer sin que sea un operativo?</span></div>
+  <div class="figrow"><span class="fn">3</span><span class="fl">¿Qué zonas tiene la finca y cuáles se pueden usar? Dimensiones, distancias, qué hay en cada una.</span></div>
+  <div class="figrow"><span class="fn">4</span><span class="fl">¿Quién es el equipo de la casa y qué sabe hacer cada uno?</span></div>
+  <div class="figrow"><span class="fn">5</span><span class="fl">¿El dueño o el capataz se suben a conducir, o prefieren mirar de lejos?</span></div>
+ </div>
+ <div class="closeR"><p class="osw">Con eso ya sabemos si hay proyecto.</p></div>
+</section>
+
+<section class="s full">
+ <span class="folio">14 / 14</span>
+ <div class="ph deep"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Talampaya_National_Park_-_54491772465.jpg/3840px-Talampaya_National_Park_-_54491772465.jpg" alt=""></div>
+ <div class="txt mid"><div class="rule"></div><h2 class="osw h-big">Gracias.</h2>
+  <p class="sub">Caminemos el campo y seguimos.</p></div>
+ <div class="credits">Imágenes de referencia (Unsplash · Wikimedia Commons), no del establecimiento.</div>
+</section>
+
+</main>
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var secs=[].slice.call(deck.querySelectorAll('.s'));
+  var p=document.getElementById('aP'), n=document.getElementById('aN');
+  function idx(){ return Math.round(deck.scrollTop/deck.clientHeight); }
+  function go(d){ var i=Math.min(secs.length-1,Math.max(0,idx()+d)); secs[i].scrollIntoView(); }
+  p.onclick=function(){go(-1)}; n.onclick=function(){go(1)};
+  function upd(){ var i=idx(); p.disabled=i<=0; n.disabled=i>=secs.length-1; }
+  deck.addEventListener('scroll',upd); upd();
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();go(1)}
+    if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(-1)}
+  });
+})();
+</script>
+
+</body></html>
